@@ -1,0 +1,30 @@
+# Secrets
+.env
+*.pem
+*.key
+*credentials*.json
+
+# User data (personal resumes, generated applications, tracker DB)
+data/*
+!data/.gitkeep
+
+# Local config (may contain personal preferences / email)
+config.yaml
+demo/
+.streamlit/secrets.toml
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db

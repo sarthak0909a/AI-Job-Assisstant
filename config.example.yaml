@@ -1,0 +1,67 @@
+# Copy to config.yaml and edit. `--config config.yaml` selects it.
+
+profile:
+  # Created by: python -m job_assistant profile import ...
+  path: data/profile.json
+
+preferences:
+  # Roles / keywords to search for. Used both for API queries and filtering.
+  roles:
+    - data analyst
+    - data scientist
+    - machine learning engineer
+
+  # fresher | intern | junior | mid | senior | lead | any
+  # Tip: use [fresher, junior] for entry-level, [mid, senior] for experienced.
+  seniority:
+    - any
+
+  locations:
+    - India
+    - Remote
+  remote_ok: true
+
+  min_salary_lpa: null          # optional numeric floor, e.g. 6
+  include_keywords: []          # must appear in title/description
+  exclude_keywords:
+    - unpaid
+    - commission only
+
+  # Safety cap per run. The tool prepares packets; you approve submissions.
+  max_per_run: 10
+
+  # Zero-cost, keyless sources (nothing to sign up for).
+  # For India-specific search, optionally add "adzuna" + ADZUNA_APP_ID/ADZUNA_APP_KEY.
+  sources:
+    - remotive
+    - remoteok
+    - arbeitnow
+    - jobicy
+    - himalayas
+    - workingnomads
+    - weworkremotely
+  greenhouse_boards: [groww, druva, five9, twilio]
+  lever_boards: [meesho, paytm, cred]
+  ashby_boards: [atlan]
+
+llm:
+  # template = free, offline rules; ollama = free local AI; openai = paid API opt-in.
+  provider: template
+  model: gpt-4o-mini
+  ollama_model: qwen2.5:7b
+  ollama_url: http://localhost:11434
+  temperature: 0.2
+  max_output_tokens: 4096
+
+apply:
+  # semi_auto: prepare tailored resume + cover letter + apply link, then you click Submit.
+  # prepare_only: same but don't even surface a "ready to submit" state.
+  mode: semi_auto
+  out_dir: data/applications
+
+notify:
+  digest_path: data/digest.md
+  email_to: null
+
+storage:
+  db_path: data/job_assistant.db
